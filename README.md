@@ -1,5 +1,7 @@
 # 全 Docker 化的 GKD 蒸馏实战：用 ms-swift 把 Qwen3.5-27B 蒸给 Qwen3.5-4B，宿主机零 CUDA 环境
 
+![封面](https://cdn.baofeidyz.com/img/20261217150322849.png)
+
 > 这是一篇"事后复盘"式的教程 + 实战记录。2026 年 11 月，我在一台 A100 服务器上，用 ms-swift 4.6.0 对医疗病历生成任务做了一次**在线（on-policy）白盒蒸馏**：老师是 Qwen3.5-27B-FP8，学生是 Qwen3.5-4B，三容器协作，单卡训练 3 天 13 小时完成 1 个 epoch。
 >
 > 这篇文章与大多数 GKD 教程最大的不同：**整条流水线——老师服务、学生 rollout、训练循环——全部跑在 Docker 容器里，宿主机只装 NVIDIA 驱动 + NVIDIA Container Toolkit，零 CUDA、零 conda、零 pip**。所有"torch 对不上 CUDA"、"vLLM 对不上 transformers"的版本地狱，都被关进镜像里。
