@@ -1,0 +1,14 @@
+ARG BASE_IMAGE=ms-swift-rollout:4.6.0
+FROM ${BASE_IMAGE}
+
+LABEL org.opencontainers.image.title="Qwen3.5 GKD Trainer"
+LABEL org.opencontainers.image.description="ms-swift 4.6.0 + vLLM 0.24.0 GKD trainer wrapper"
+
+USER root
+WORKDIR /workspace/gkd
+
+# Bake the launcher into the image so the Trainer is independent of the host
+# Conda environment, host user, and host-side executable permissions.
+COPY --chmod=0755 train.sh /opt/gkd/train.sh
+
+ENTRYPOINT ["/bin/bash", "/opt/gkd/train.sh"]
